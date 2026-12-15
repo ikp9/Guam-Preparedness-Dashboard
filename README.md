@@ -22,7 +22,7 @@ source("scripts/fetch_external_data.R")
 
 The importer uses Census bulk files and the published column layouts, so no Census API key is needed. `Rscript scripts/fetch_external_data.R --refresh` re-downloads them. If Pacific Data Hub blocks automated downloads, the warning identifies the exact public resource to save as `data/external/spc_population_2020.tif`. The app can run without that optional raster. Once cached, uncheck **Use online street basemap** to work offline.
 
-The app is tested on R 4.4.3 and R 4.5.0 (Windows). Setup and the app use `.Rlibrary/R-<major.minor>/<platform>` plus the active R installation's own library. They exclude the old unversioned `.Rlibrary` and user/site libraries so that all scripts resolve the same dependencies. Run setup again after changing R minor versions. The initial R 4.5 package versions are recorded in `docs/package_versions.csv`. The app also works with `shiny::runApp()` after running `source("R/bootstrap.R")`. Keep the working directory at the project root.
+The app is tested on R 4.4.3 and R 4.5.0 (Windows). Local setup and the app use `.Rlibrary/R-<major.minor>/<platform>` plus the active R installation's own library. They exclude the old unversioned `.Rlibrary` and user/site libraries so that all scripts resolve the same dependencies. On Connect Cloud, the app preserves the package library provided by the service. Run setup again after changing R minor versions. The initial R 4.5 package versions are recorded in `docs/package_versions.csv`. The app also works with `shiny::runApp()` after running `source("R/bootstrap.R")`. Keep the working directory at the project root.
 
 ### Windows installation: DLL "The specified procedure could not be found"
 
@@ -77,7 +77,11 @@ See `docs/review_and_requirements.md` for the document review, checklist crosswa
 
 Use **Download map + data**, or run `source("scripts/export_default.R")` to create the initial offline review package at `output/guam-preparedness-measles.zip`. Unzip the full archive before opening `preparedness_map.html`; keep `map_files/` beside it. The HTML preserves map interaction but is a snapshot of the selected filters. Online basemap tiles require internet if enabled.
 
-The app binds to `127.0.0.1`. It has no authentication or public-hosting configuration. Individual case IDs, DOBs, exact dates and narrative notes are never included in prepared dashboard data or exports; municipal aggregate counts can still be small. Raw local workbooks, processed school/case data, temporary review files and exports are excluded from Git. Public Census/SPC caches are versionable. Before any external sharing, apply the program's release rules to the prepared data and exports.
+The local startup script binds to `127.0.0.1`. For hosted deployment, select `app.R` and manage access through Connect Cloud; the app does not implement its own authentication. Individual case IDs, DOBs, exact dates and narrative notes are never included in prepared dashboard data or exports; municipal aggregate counts can still be small. Raw local workbooks, processed school/case data, temporary review files and exports are excluded from Git. Public Census/SPC caches are versionable. Before any external sharing, apply the program's release rules to the prepared data and exports.
+
+## Posit Connect Cloud
+
+`manifest.json` sits beside `app.R` and captures the runtime files and R package versions. Run `source("scripts/write_manifest.R")` to regenerate it and create `output/guam-connect-cloud.zip`. The ZIP includes the prepared data needed by the app, without raw workbooks or local package libraries. See [DEPLOYMENT.md](DEPLOYMENT.md) for publishing steps and the required prepared-data file that the development `.gitignore` excludes.
 
 ## Project structure
 

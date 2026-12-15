@@ -203,4 +203,4 @@ server <- function(input,output,session) {
     content=function(file)export_bundle(file,bundle,schools(),cases(),input$metric,input$layers,
       input$municipality,input$years,input$disease,input$tiles,population_grid,input$notes))
 }
-shinyApp(ui,server,options=list(launch.browser=TRUE))
+shinyApp(ui,server,options=list(launch.browser=interactive()))
