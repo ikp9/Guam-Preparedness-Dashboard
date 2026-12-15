@@ -1,0 +1,6 @@
+source('R/bootstrap.R')
+source('config.R')
+source('R/external_data.R')
+options(timeout = 180)
+prepare_external(config$external_dir, refresh = '--refresh' %in% commandArgs(TRUE))
+cat('External data cached.\n')

@@ -1,0 +1,13 @@
+.Rproj.user
+.Rhistory
+.RData
+.Ruserdata
+/.Rlibrary/
+/tmp/
+/output/
+/data/*.xlsx
+/data/*.pdf
+/data/processed/
+/data/external/raw/
+.Renviron
+*.log

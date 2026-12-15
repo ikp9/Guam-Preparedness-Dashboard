@@ -1,0 +1,7 @@
+"source","url","local_file","file_modified_utc","md5"
+"dhc","https://www2.census.gov/programs-surveys/decennial/2020/data/island-areas/guam/demographic-and-housing-characteristics-file/gu2020.dhc.zip","raw/gu2020.dhc.zip","2026-12-14 17:25:54 UTC","c6f1d1940059c21c16d4257c297b943c"
+"matrix","https://www2.census.gov/programs-surveys/decennial/2020/technical-documentation/island-areas-tech-docs/dhc/2020-iac-dhc-guam-table-matrix.xlsx","raw/matrix.xlsx","2026-12-14 17:26:22 UTC","350d3350982457f68f883b16e20518b7"
+"geography","https://www2.census.gov/programs-surveys/decennial/2020/technical-documentation/island-areas-tech-docs/dhc/2020-iac-dhc-geographic-header-record-as-cnmi-guam.xlsx","raw/geo_layout.xlsx","2026-12-14 17:26:22 UTC","4dd3745e9a995b1533abc3b6c7a84d03"
+"boundaries","https://www2.census.gov/geo/tiger/GENZ2020/shp/cb_2020_66_cousub_500k.zip","raw/boundaries.zip","2026-12-14 17:25:33 UTC","e06a4239b2a2245ee29bcac67ad3709a"
+"spc_grid","https://pacificdata.org/data/dataset/e8f78001-4585-49e7-b4d7-04e549fa9e35/resource/bd2407f0-1813-49c4-8977-507009a7769c/download/gum_pop_grid_2020.tif","spc_population_2020.tif","2026-12-14 17:27:16 UTC","fcc968de8f7c5c3e534274dc5bf19dab"
+"spc_readme","https://pacificdata.org/data/dataset/e8f78001-4585-49e7-b4d7-04e549fa9e35/resource/03710e76-2ef4-4167-8600-2f94b692a105/download/gum_pop_grid_2020_readme.txt","spc_population_README.txt","2026-12-14 17:34:57 UTC","8a705e5798baa091dd844ea1858004bd"

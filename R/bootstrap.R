@@ -1,0 +1,11 @@
+source('R/library.R')
+invisible(dashboard_use_library())
+if (.Platform$OS.type == 'windows') invisible(Sys.setlocale('LC_CTYPE', 'English_United States.utf8'))
+dir.create('tmp/cache',recursive=TRUE,showWarnings=FALSE)
+Sys.setenv(R_USER_CACHE_DIR=normalizePath('tmp/cache'))
+source('R/dependencies.R')
+required <- dashboard_packages()
+missing <- required[!vapply(required, requireNamespace, logical(1), quietly = TRUE)]
+if (length(missing)) stop('Install packages first: source("scripts/install_packages.R"). Missing: ', paste(missing, collapse = ', '))
+suppressPackageStartupMessages(library(dplyr))
+options(stringsAsFactors = FALSE)
